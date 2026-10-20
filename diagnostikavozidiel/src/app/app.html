@@ -1,0 +1,19 @@
+<main class="landing-page">
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="CarOS, úvodná stránka">
+      <span class="brand-mark">C</span>
+      <span>Car<span class="brand-accent">OS</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Hlavná navigácia">
+      <a routerLink="/auta" routerLinkActive="active">Moje autá</a>
+    </nav>
+
+    <div class="header-actions" aria-label="Prihlásenie a registrácia">
+      <a class="button button-login" href="#prihlasenie">Prihlásenie</a>
+      <a class="button button-register" href="#registracia">Registrácia</a>
+    </div>
+  </header>
+
+  <router-outlet />
+</main>
