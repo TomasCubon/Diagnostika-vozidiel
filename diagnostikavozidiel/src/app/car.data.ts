@@ -52,16 +52,16 @@ export const cars: Car[] = [
     engine: '4-valcový 2.0L TDI',
     fuel: 'Diesel',
     transmission: '6-stupňová manualná prevodovka',
-    mileage: '150 000 km',
+    mileage: '165 000 km',
     plate: 'CA-456CD',
-    color: 'Deep Blue',
+    color: 'Strieborná metalíza',
     image: '',
     status: 'Servisované',
-    nextService: '',
-    totalCosts: '',
+    nextService: '10.3.2027',
+    totalCosts: '305 €',
     serviceCount: 5,
     vin: 'TMB00000000000002',
-    lastService: '',
+    lastService: '15.10.2026',
     recentActivity: [
       { name: 'Výmena filtrov a oleja', date: '21. 06. 2026', cost: '164 €' },
       { name: 'Výmena pneumatík', date: '02. 04. 2026', cost: '48 €' },
@@ -80,16 +80,16 @@ export const cars: Car[] = [
     plate: 'AA-207ZH',
     color: 'Black',
     image: '',
-    status: 'Servisované',
+    status: 'Top stav',
     nextService: '18.3.2027',
     totalCosts: '420 €',
-    serviceCount: 10,
+    serviceCount: 3,
     vin: 'WAUZZZ8P8AB017943',
     lastService: '15.10.2026',
     recentActivity: [
       { name: 'Hybridná servisná prehliadka', date: '08. 08. 2026', cost: '210 €' },
       { name: 'Výmena kabínového filtra', date: '16. 02. 2026', cost: '62 €' },
-      { name: 'Kontrola brzdovej sústavy', date: '16. 02. 2026', cost: '0 €' }
+      { name: 'Kontrola brzdovej sústavy', date: '16. 02. 2026', cost: '30 €' }
     ]
   }
 ];

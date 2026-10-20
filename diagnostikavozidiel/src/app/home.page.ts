@@ -44,12 +44,12 @@ import { RouterLink } from '@angular/router';
               <p class="card-label">Náklady</p><strong>640 €</strong><span>tento mesiac</span>
             </div>
             <div class="panel-card small">
-              <p class="card-label">Najbližší servis</p><strong>4 200 km</strong><span>odporúčaná údržba</span>
+              <p class="card-label">Najbližší servis</p><strong>5 900 km</strong><span>odporúčaná údržba</span>
             </div>
           </div>
           <div class="panel-list">
-            <div class="list-row"><span>Výmena oleja</span><span>12. 09.</span></div>
-            <div class="list-row"><span>Kontrola bŕzd</span><span>18. 04.</span></div>
+            <div class="list-row"><span>Výmena oleja</span><span>12. 02.</span></div>
+            <div class="list-row"><span>Kontrola bŕzd</span><span>18. 07.</span></div>
             <div class="list-row"><span>OBD kontrola</span><span>03. 11.</span></div>
           </div>
         </div>
