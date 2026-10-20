@@ -19,7 +19,7 @@ import { cars } from './car.data';
       <div class="car-grid">
         @for (car of cars; track car.id) {
           <a class="car-card" [routerLink]="['/auta', car.id]" [attr.aria-label]="'Detail vozidla ' + car.make + ' ' + car.model">
-            <div class="car-image" [style.background-image]="'url(https://images.unsplash.com/' + car.image + '?auto=format&fit=crop&w=900&q=80)'">
+            <div class="car-image" [style.background-image]="'url(' + car.image + ')'">
               <span class="car-year">{{ car.year }}</span>
               <span class="car-status" [class.status-warning]="car.status !== 'V poriadku'">{{ car.status }}</span>
             </div>

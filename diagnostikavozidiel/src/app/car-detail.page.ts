@@ -21,7 +21,7 @@ import { Car, cars } from './car.data';
 
         <div class="detail-layout">
           <div class="detail-main">
-            <div class="detail-photo" [style.background-image]="'url(https://images.unsplash.com/' + selectedCar.image + '?auto=format&fit=crop&w=1400&q=85)'"></div>
+            <div class="detail-photo" [style.background-image]="'url(' + selectedCar.image + ')'"></div>
 
             <section class="detail-section">
               <div class="section-title"><div><p class="eyebrow">Údaje o vozidle</p><h2>Základné informácie</h2></div></div>
