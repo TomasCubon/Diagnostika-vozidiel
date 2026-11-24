@@ -357,6 +357,21 @@ h1 {
   line-height: 1.65;
 }
 
+.api-message {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line, #d9e2dd);
+  border-radius: 12px;
+  color: var(--text, #20312b);
+  background: var(--surface, #fff);
+}
+
+.api-error {
+  border-color: #e6b8b8;
+  color: #842626;
+  background: #fff7f7;
+}
+
 .vehicle-count {
   flex: 0 0 auto;
   padding: 9px 13px;

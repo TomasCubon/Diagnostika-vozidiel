@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Architektúra aplikácie CarOS – Diagnostika vozidiel</title>
+  <desc id="description">Diagram toku dát od používateľa cez Angular webovú aplikáciu a FastAPI REST API do SQLite databázy vozidiel a servisných záznamov.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f7f2"/>
+      <stop offset="1" stop-color="#edf3e9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1a231c" flood-opacity=".09"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1L11 6 1 11Z" fill="#6d8f3d"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #1a231c; }
+      .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 2.4px; fill: #6d8f3d; }
+      .title { font-size: 40px; font-weight: 800; letter-spacing: -1.3px; }
+      .subtitle { font-size: 17px; fill: #5f6d64; }
+      .card-title { font-size: 23px; font-weight: 750; }
+      .card-subtitle { font-size: 14px; fill: #5f6d64; }
+      .section-label { font-size: 12px; font-weight: 750; letter-spacing: 1.5px; fill: #6d8f3d; }
+      .item { font-size: 16px; font-weight: 600; }
+      .small { font-size: 13px; fill: #5f6d64; }
+      .route { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 600; }
+      .flow-label { font-size: 13px; font-weight: 700; fill: #526647; }
+      .table-title { font-size: 15px; font-weight: 750; }
+      .table-field { font-size: 12px; fill: #5f6d64; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <circle cx="1480" cy="80" r="180" fill="#b7f36b" opacity=".12"/>
+  <circle cx="80" cy="930" r="200" fill="#b7f36b" opacity=".09"/>
+
+  <g transform="translate(90 70)">
+    <rect width="42" height="42" rx="13" fill="#b7f36b"/>
+    <text x="21" y="28" text-anchor="middle" font-size="22" font-weight="800">C</text>
+    <text x="56" y="29" font-size="24" font-weight="800">Car<tspan fill="#6d8f3d">OS</tspan></text>
+  </g>
+  <text class="eyebrow" x="90" y="176">PREHĽAD SYSTÉMU</text>
+  <text class="title" x="90" y="226">Architektúra aplikácie</text>
+  <text class="subtitle" x="90" y="260">Diagnostika vozidiel · od používateľského rozhrania až po uložené servisné dáta</text>
+
+  <g fill="none" stroke="#6d8f3d" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M485 516H595"/>
+    <path d="M1005 516H1115"/>
+  </g>
+  <g>
+    <rect x="492" y="468" width="96" height="28" rx="14" fill="#f4f7f2"/>
+    <text class="flow-label" x="540" y="487" text-anchor="middle">HTTP · JSON</text>
+    <rect x="1016" y="468" width="88" height="28" rx="14" fill="#f4f7f2"/>
+    <text class="flow-label" x="1060" y="487" text-anchor="middle">SQL dotazy</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="340" width="395" height="400" rx="22" fill="#fff"/>
+    <rect x="90" y="340" width="395" height="12" rx="6" fill="#b7f36b"/>
+  </g>
+  <g transform="translate(122 376)">
+    <rect width="48" height="48" rx="14" fill="#eef5ea"/>
+    <rect x="10" y="11" width="28" height="21" rx="3" fill="none" stroke="#526647" stroke-width="2"/>
+    <path d="M7 36h34M17 32v4m14-4v4" stroke="#526647" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text class="section-label" x="184" y="392">KLIENT</text>
+  <text class="card-title" x="184" y="420">Webový prehliadač</text>
+  <text class="card-subtitle" x="122" y="454">Angular 20 · TypeScript · responzívne rozhranie</text>
+  <path d="M122 478H453" stroke="#e5ebe2"/>
+  <text class="section-label" x="122" y="510">OBRAZOVKY A FUNKCIE</text>
+  <g>
+    <rect x="122" y="532" width="331" height="48" rx="12" fill="#f5f8f4"/>
+    <circle cx="146" cy="556" r="7" fill="#b7f36b"/>
+    <text class="item" x="166" y="562">Garáž · prehľad mojich áut</text>
+    <rect x="122" y="590" width="331" height="48" rx="12" fill="#f5f8f4"/>
+    <circle cx="146" cy="614" r="7" fill="#b7f36b"/>
+    <text class="item" x="166" y="620">Detail a údaje vozidla</text>
+    <rect x="122" y="648" width="331" height="48" rx="12" fill="#f5f8f4"/>
+    <circle cx="146" cy="672" r="7" fill="#b7f36b"/>
+    <text class="item" x="166" y="678">Servisná história a náklady</text>
+  </g>
+  <text class="small" x="122" y="720">Angular service → požiadavky na /api/cars</text>
+
+  <g filter="url(#shadow)">
+    <rect x="595" y="300" width="410" height="480" rx="22" fill="#fff"/>
+    <rect x="595" y="300" width="410" height="12" rx="6" fill="#1a231c"/>
+  </g>
+  <g transform="translate(627 336)">
+    <rect width="48" height="48" rx="14" fill="#eef5ea"/>
+    <path d="M14 13h20v7H14zm0 11h20v11H14zM18 16h.1M18 28h.1" fill="none" stroke="#526647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="section-label" x="689" y="352">APLIKAČNÝ SERVER</text>
+  <text class="card-title" x="689" y="380">FastAPI · Python</text>
+  <text class="card-subtitle" x="627" y="414">REST API · validácia dát cez Pydantic</text>
+  <path d="M627 438H973" stroke="#e5ebe2"/>
+  <text class="section-label" x="627" y="470">HLAVNÉ ENDPOINTY</text>
+  <g>
+    <rect x="627" y="488" width="346" height="34" rx="8" fill="#f5f8f4"/>
+    <text class="route" x="641" y="510">GET    /api/cars</text>
+    <rect x="627" y="530" width="346" height="34" rx="8" fill="#f5f8f4"/>
+    <text class="route" x="641" y="552">GET    /api/cars/{id}</text>
+    <rect x="627" y="572" width="346" height="34" rx="8" fill="#f5f8f4"/>
+    <text class="route" x="641" y="594">POST / PATCH / DELETE /api/cars</text>
+    <rect x="627" y="614" width="346" height="34" rx="8" fill="#f5f8f4"/>
+    <text class="route" x="641" y="636">POST /api/cars/{id}/service-records</text>
+  </g>
+  <text class="small" x="627" y="686">SQLAlchemy ORM · relačné modely · JSON odpovede</text>
+  <rect x="627" y="710" width="346" height="42" rx="12" fill="#eef5ea"/>
+  <text class="small" x="800" y="736" text-anchor="middle">Vývoj: Angular proxy /api → localhost:8000</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1115" y="340" width="395" height="400" rx="22" fill="#fff"/>
+    <rect x="1115" y="340" width="395" height="12" rx="6" fill="#6d8f3d"/>
+  </g>
+  <g transform="translate(1147 376)">
+    <rect width="48" height="48" rx="14" fill="#eef5ea"/>
+    <ellipse cx="24" cy="14" rx="13" ry="5" fill="none" stroke="#526647" stroke-width="2"/>
+    <path d="M11 14v19c0 3 6 5 13 5s13-2 13-5V14M11 23c0 3 6 5 13 5s13-2 13-5" fill="none" stroke="#526647" stroke-width="2"/>
+  </g>
+  <text class="section-label" x="1209" y="392">PERSISTENCIA</text>
+  <text class="card-title" x="1209" y="420">SQLite</text>
+  <text class="card-subtitle" x="1147" y="454">Súborová databáza · backend/garage.db</text>
+  <path d="M1147 478H1478" stroke="#e5ebe2"/>
+  <text class="section-label" x="1147" y="510">DÁTOVÉ TABUĽKY</text>
+  <g>
+    <rect x="1147" y="530" width="331" height="78" rx="12" fill="#f5f8f4"/>
+    <rect x="1147" y="530" width="5" height="78" rx="2.5" fill="#b7f36b"/>
+    <text class="table-title" x="1165" y="555">cars</text>
+    <text class="table-field" x="1165" y="578">vozidlo · VIN · stav · kilometre · servis</text>
+    <rect x="1147" y="620" width="331" height="78" rx="12" fill="#f5f8f4"/>
+    <rect x="1147" y="620" width="5" height="78" rx="2.5" fill="#b7f36b"/>
+    <text class="table-title" x="1165" y="645">service_records</text>
+    <text class="table-field" x="1165" y="668">záznam údržby · dátum · cena · car_id</text>
+  </g>
+  <text class="small" x="1147" y="720">Jeden automobil → viac servisných záznamov</text>
+
+  <path d="M90 824H1510" stroke="#dfe7dd"/>
+  <text class="small" x="90" y="864">TOK DÁT</text>
+  <text x="90" y="902" font-size="17" font-weight="700">Používateľ</text>
+  <path d="M204 896h72" stroke="#6d8f3d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="296" y="902" font-size="17" font-weight="700">Angular aplikácia</text>
+  <path d="M470 896h72" stroke="#6d8f3d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="562" y="902" font-size="17" font-weight="700">FastAPI REST</text>
+  <path d="M696 896h72" stroke="#6d8f3d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="788" y="902" font-size="17" font-weight="700">SQLAlchemy</text>
+  <path d="M918 896h72" stroke="#6d8f3d" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1010" y="902" font-size="17" font-weight="700">SQLite databáza</text>
+  <text class="small" x="1510" y="956" text-anchor="end">CarOS · Diagnostika vozidiel</text>
+</svg>

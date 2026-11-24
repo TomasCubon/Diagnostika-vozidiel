@@ -4,13 +4,50 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Install and start the FastAPI backend first:
 
 ```bash
-ng serve
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The API is available at `http://localhost:8000`; interactive API documentation is at
+`http://localhost:8000/docs`. On first startup, the backend creates `backend/garage.db` and seeds
+the three sample vehicles. The SQLite database is kept between restarts.
+
+In another terminal, start Angular:
+
+```bash
+npm start
+```
+
+Open `http://localhost:4200/`. Angular's development server forwards `/api` requests to FastAPI.
+
+## Backend API
+
+- `GET /api/health` — backend status
+- `GET /api/cars` and `GET /api/cars/{id}` — list and view vehicles
+- `POST /api/cars`, `PATCH /api/cars/{id}`, `DELETE /api/cars/{id}` — manage vehicles
+- `POST /api/cars/{id}/service-records` — add a service record
+
+Set `DATABASE_URL` to use a different SQLAlchemy database URL, or `CORS_ORIGINS` to configure
+comma-separated browser origins.
+
+Run backend tests from the project root:
+
+```bash
+python -m unittest discover -s backend
+```
+
+The Angular frontend can also be started independently with `npm start`, but vehicle data
+requires the backend to be running.
+
+## Architektúra
+
+![Architektúra aplikácie CarOS: Angular, FastAPI a SQLite](public/images/architecture-diagram.svg)
 
 ## Code scaffolding
 

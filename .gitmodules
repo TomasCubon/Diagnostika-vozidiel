@@ -1,0 +1,3 @@
+[submodule "diagnostikavozidiel/backend"]
+	path = diagnostikavozidiel/backend
+	url = https://github.com/TomasCubon/projekt-backend.git

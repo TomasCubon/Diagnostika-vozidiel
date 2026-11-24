@@ -1,12 +1,18 @@
-import { Component } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Car, cars } from './car.data';
+import { Car } from './car.data';
+import { CarsService } from './cars.service';
 
 @Component({
   selector: 'app-car-detail-page',
   imports: [RouterLink],
   template: `
-    @if (car; as selectedCar) {
+    @if (loading) {
+      <p class="api-message" role="status">Načítavam vozidlo…</p>
+    } @else if (error) {
+      <p class="api-message api-error" role="alert">{{ error }}</p>
+    } @else if (car; as selectedCar) {
       <section class="car-detail">
         <a class="back-link" routerLink="/auta"><span aria-hidden="true">←</span> Späť na moje autá</a>
 
@@ -83,10 +89,36 @@ import { Car, cars } from './car.data';
     }
   `
 })
-export class CarDetailPage {
-  readonly car: Car | undefined;
+export class CarDetailPage implements OnInit {
+  private readonly carsService = inject(CarsService);
+  private readonly route = inject(ActivatedRoute);
+  car: Car | undefined;
+  loading = true;
+  error: string | null = null;
 
-  constructor(private readonly route: ActivatedRoute) {
-    this.car = cars.find((item) => item.id === this.route.snapshot.paramMap.get('id'));
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) {
+      this.loading = false;
+      return;
+    }
+
+    this.carsService.getCar(id).subscribe({
+      next: (car) => {
+        this.car = car;
+        this.loading = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        this.loading = false;
+        if (error.status === 404) {
+          this.car = undefined;
+        } else {
+          this.error =
+            error.status === 0
+              ? 'Backend nie je dostupný. Spustite FastAPI server a skúste to znova.'
+              : 'Detail vozidla sa nepodarilo načítať.';
+        }
+      }
+    });
   }
 }
