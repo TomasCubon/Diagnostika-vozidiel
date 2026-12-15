@@ -18,6 +18,19 @@ The API is available at `http://localhost:8000`; interactive API documentation i
 `http://localhost:8000/docs`. On first startup, the backend creates `backend/garage.db` and seeds
 the three sample vehicles. The SQLite database is kept between restarts.
 
+Set `ADMIN_EMAILS` to a comma-separated list of Firebase account emails before starting the backend.
+Matching accounts receive the admin role; all other authenticated accounts receive the mechanic
+role. For example, in PowerShell:
+
+```powershell
+$env:ADMIN_EMAILS = "admin@example.com"
+python -m uvicorn main:app --reload
+```
+
+Mechanics can view shared vehicles and their own vehicles, create or update vehicles available to
+them, and add service records. They cannot delete vehicles or access another user's vehicles.
+Admins can access and manage all vehicles.
+
 In another terminal, start Angular:
 
 ```bash

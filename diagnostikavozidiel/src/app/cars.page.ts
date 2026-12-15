@@ -65,6 +65,8 @@ export class CarsPage implements OnInit {
         this.error =
           error.status === 0
             ? 'Backend nie je dostupný. Spustite FastAPI server a skúste to znova.'
+            : error.status === 401 || error.status === 403
+              ? 'Prihlásenie sa nepodarilo overiť. Prihláste sa znova.'
             : 'Zoznam vozidiel sa nepodarilo načítať.';
         this.loading = false;
       }

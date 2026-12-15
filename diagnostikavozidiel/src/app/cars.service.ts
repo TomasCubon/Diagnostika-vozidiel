@@ -15,4 +15,11 @@ export class CarsService {
   getCar(id: string): Observable<Car> {
     return this.http.get<Car>(`${this.apiUrl}/${encodeURIComponent(id)}`);
   }
+
+  addServiceRecord(id: string, record: { name: string; date: string; cost: string }): Observable<Car> {
+    return this.http.post<Car>(
+      `${this.apiUrl}/${encodeURIComponent(id)}/service-records`,
+      record
+    );
+  }
 }

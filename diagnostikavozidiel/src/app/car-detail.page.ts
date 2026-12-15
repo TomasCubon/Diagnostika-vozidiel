@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Car } from './car.data';
 import { CarsService } from './cars.service';
 
 @Component({
   selector: 'app-car-detail-page',
-  imports: [RouterLink],
+  imports: [FormsModule, RouterLink],
   template: `
     @if (loading) {
       <p class="api-message" role="status">Načítavam vozidlo…</p>
@@ -49,7 +50,7 @@ import { CarsService } from './cars.service';
                 <span class="vehicle-count">{{ selectedCar.serviceCount }} záznamov</span>
               </div>
               <div class="activity-list">
-                @for (activity of selectedCar.recentActivity; track activity.name) {
+                @for (activity of selectedCar.recentActivity; track $index) {
                   <div class="activity-row">
                     <span class="activity-icon" aria-hidden="true">✓</span>
                     <div class="activity-info"><strong>{{ activity.name }}</strong><span>{{ activity.date }}</span></div>
@@ -57,6 +58,44 @@ import { CarsService } from './cars.service';
                   </div>
                 }
               </div>
+
+              <details class="service-entry">
+                <summary>+ Pridať servisný záznam</summary>
+                <form class="service-form" (ngSubmit)="addServiceRecord(selectedCar)">
+                  <label>
+                    Servisná práca
+                    <input
+                      type="text"
+                      name="serviceName"
+                      [(ngModel)]="serviceName"
+                      maxlength="200"
+                      required
+                      placeholder="Napr. Výmena oleja"
+                    />
+                  </label>
+                  <label>
+                    Dátum
+                    <input type="date" name="serviceDate" [(ngModel)]="serviceDate" required />
+                  </label>
+                  <label>
+                    Cena
+                    <input
+                      type="text"
+                      name="serviceCost"
+                      [(ngModel)]="serviceCost"
+                      maxlength="40"
+                      required
+                      placeholder="Napr. 80 €"
+                    />
+                  </label>
+                  <button class="button button-primary" type="submit" [disabled]="savingService">
+                    {{ savingService ? 'Ukladám…' : 'Uložiť záznam' }}
+                  </button>
+                </form>
+                @if (serviceError) {
+                  <p class="api-message api-error" role="alert">{{ serviceError }}</p>
+                }
+              </details>
             </section>
           </div>
 
@@ -95,6 +134,11 @@ export class CarDetailPage implements OnInit {
   car: Car | undefined;
   loading = true;
   error: string | null = null;
+  serviceName = '';
+  serviceDate = '';
+  serviceCost = '';
+  savingService = false;
+  serviceError: string | null = null;
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -120,5 +164,35 @@ export class CarDetailPage implements OnInit {
         }
       }
     });
+  }
+
+  addServiceRecord(car: Car): void {
+    this.serviceError = null;
+    this.savingService = true;
+
+    this.carsService
+      .addServiceRecord(car.id, {
+        name: this.serviceName.trim(),
+        date: this.serviceDate,
+        cost: this.serviceCost.trim()
+      })
+      .subscribe({
+        next: (updatedCar) => {
+          this.car = updatedCar;
+          this.serviceName = '';
+          this.serviceDate = '';
+          this.serviceCost = '';
+          this.savingService = false;
+        },
+        error: (error: HttpErrorResponse) => {
+          this.serviceError =
+            error.status === 0
+              ? 'Backend nie je dostupný. Skúste to znova.'
+              : error.status === 401 || error.status === 403
+                ? 'Na pridanie záznamu nemáte oprávnenie.'
+                : 'Servisný záznam sa nepodarilo uložiť.';
+          this.savingService = false;
+        }
+      });
   }
 }

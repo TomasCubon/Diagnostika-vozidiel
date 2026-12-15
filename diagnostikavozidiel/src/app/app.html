@@ -9,9 +9,34 @@
       <a routerLink="/auta" routerLinkActive="active">Moje autá</a>
     </nav>
 
-    <div class="header-actions" aria-label="Prihlásenie a registrácia">
-      <a class="button button-login" href="#prihlasenie">Prihlásenie</a>
-      <a class="button button-register" href="#registracia">Registrácia</a>
+    <div class="header-actions" aria-label="Používateľský účet">
+      @if (auth.user$ | async; as currentUser) {
+        <details class="profile-menu" #profileMenu>
+          <summary class="profile-trigger" [attr.aria-label]="'Účet: ' + (currentUser.email || 'Používateľ')">
+            <span class="profile-avatar" aria-hidden="true">
+              {{ currentUser.email?.charAt(0)?.toUpperCase() || 'U' }}
+            </span>
+            <span class="profile-name">{{ currentUser.displayName || currentUser.email || 'Používateľ' }}</span>
+            <svg class="profile-chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </summary>
+          <div class="profile-dropdown">
+            <div class="profile-account">
+              <span class="profile-account-label">Prihlásený účet</span>
+              <strong>{{ currentUser.email || 'Používateľ' }}</strong>
+            </div>
+            <a routerLink="/auta" (click)="logoutError.set('')">Moje autá</a>
+            @if (logoutError()) {
+              <p class="profile-error" role="alert">{{ logoutError() }}</p>
+            }
+            <button class="profile-logout" type="button" (click)="logout(profileMenu)">Odhlásiť sa</button>
+          </div>
+        </details>
+      } @else {
+        <a class="button button-login" routerLink="/login">Prihlásenie</a>
+        <a class="button button-register" routerLink="/login" [queryParams]="{ mode: 'register' }">Registrácia</a>
+      }
     </div>
   </header>
 

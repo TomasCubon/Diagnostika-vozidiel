@@ -643,6 +643,59 @@ h1 {
   gap: 5px;
 }
 
+.service-entry {
+  margin-top: 20px;
+}
+
+.service-entry summary {
+  color: var(--green-deep);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.service-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.service-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.service-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.service-form input:focus {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 1px;
+}
+
+.service-form .button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.service-entry .api-message {
+  margin-bottom: 0;
+}
+
 .activity-info strong,
 .activity-cost {
   font-size: 12px;
